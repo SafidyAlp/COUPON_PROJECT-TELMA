@@ -43,7 +43,7 @@
 								<tr>
 									<th>Phone Number</th>
 									<th>Name</th>
-									<th>Roles</th>
+									<th>Emailk</th>
 									<td>Status</td>
 									<th>Action</th>
 								</tr>
@@ -52,7 +52,7 @@
 								<tr th:each="user : ${user}">
 									<td th:text="${user.number}"></td>
 									<td th:text="${user.userName}"></td>
-									<td th:text="${user.roles}"></td>
+									<td th:text="${user.email}"></td>
 									<td th:text="${user.status ? 'authorized' : 'unauthorized'}"></td>
 									<td>
 										<a th:href="@{'/active/'+${user.id}}" th:unless="${user.roles=='ADMIN' || user.roles=='admin'}" class="btn btn-success"><i

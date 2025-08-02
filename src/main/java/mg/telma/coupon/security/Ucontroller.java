@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import mg.telma.coupon.service.MailService;
+
 @Controller
 public class Ucontroller{
 
@@ -19,6 +21,9 @@ public class Ucontroller{
 
 	@Autowired
 	private Uservice uservice;
+	
+	@Autowired
+	private MailService mailService;
 
 	@GetMapping("/")
 	public String acceuil() {
@@ -106,21 +111,26 @@ public class Ucontroller{
 		return "/Security/Admin";
 	}
 
-	@GetMapping("/active/{id}")
-	public String active(@PathVariable("id") Long id) {
-		User user = urepo.findById(id).get();
-		user.setStatus(true);
 
-		urepo.save(user);
-		return "redirect:/u7t8re2-l7ir785Esft";
-	}
+@GetMapping("/active/{id}")
+public String active(@PathVariable("id") Long id) {
+    User user = urepo.findById(id).orElse(null);
+    if (user != null) {
+        user.setStatus(true);
+        urepo.save(user);
+        mailService.envoyerMailActivation(user); // ✅ Envoi du mail
+    }
+    return "redirect:/u7t8re2-l7ir785Esft";
+}
 
-	@GetMapping("/deleteUser/{id}")
-	public String deleteUser(@PathVariable("id") Long id) {
-		User user = urepo.findById(id).get();
-		user.setStatus(false);
-		urepo.save(user);
-		return "redirect:/u7t8re2-l7ir785Esft";
-	}
-
+@GetMapping("/deleteUser/{id}")
+public String deleteUser(@PathVariable("id") Long id) {
+    User user = urepo.findById(id).orElse(null);
+    if (user != null) {
+        user.setStatus(false);
+        urepo.save(user);
+        mailService.envoyerMailActivation(user); // ✅ Envoi du mail
+    }
+    return "redirect:/u7t8re2-l7ir785Esft";
+}
 }
